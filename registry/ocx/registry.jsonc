@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ocx.kdco.dev/schemas/v2/registry.json",
+  "name": "opencode-engineering-kit",
+  "version": "0.1.0",
+  "author": "opencode-engineering-kit",
+  "opencode": "1.18.0",
+  "components": [
+    { "name": "orchestrator", "type": "agent", "description": "Delegation-only coordinator", "files": [{ "path": "agents/orchestrator.md", "target": "agents/orchestrator.md" }], "dependencies": [] },
+    { "name": "developer", "type": "agent", "description": "TDD implementation specialist", "files": [{ "path": "agents/developer.md", "target": "agents/developer.md" }], "dependencies": ["repository-discovery", "tdd-evidence", "delivery-gates"] },
+    { "name": "reviewer", "type": "agent", "description": "Independent read-only reviewer", "files": [{ "path": "agents/reviewer.md", "target": "agents/reviewer.md" }], "dependencies": [] },
+    { "name": "repository-discovery", "type": "skill", "description": "Repository discovery workflow", "files": [{ "path": "skills/repository-discovery/SKILL.md", "target": "skills/repository-discovery/SKILL.md" }], "dependencies": [] },
+    { "name": "tdd-evidence", "type": "skill", "description": "Test-driven development evidence workflow", "files": [{ "path": "skills/tdd-evidence/SKILL.md", "target": "skills/tdd-evidence/SKILL.md" }], "dependencies": [] },
+    { "name": "independent-review", "type": "skill", "description": "Independent review workflow", "files": [{ "path": "skills/independent-review/SKILL.md", "target": "skills/independent-review/SKILL.md" }], "dependencies": [] },
+    { "name": "delivery-gates", "type": "skill", "description": "Delivery gate workflow", "files": [{ "path": "skills/delivery-gates/SKILL.md", "target": "skills/delivery-gates/SKILL.md" }], "dependencies": [] },
+    { "name": "oek-plan", "type": "command", "description": "Plan an engineering task without implementation", "files": [{ "path": "commands/oek-plan.md", "target": "commands/oek-plan.md" }], "dependencies": [] },
+    { "name": "oek-review", "type": "command", "description": "Independently review an engineering scope", "files": [{ "path": "commands/oek-review.md", "target": "commands/oek-review.md" }], "dependencies": [] },
+    { "name": "core", "type": "bundle", "description": "opencode-engineering-kit core bundle", "files": [], "dependencies": ["orchestrator", "developer", "reviewer", "repository-discovery", "tdd-evidence", "independent-review", "delivery-gates", "oek-plan", "oek-review"] }
+  ]
+}

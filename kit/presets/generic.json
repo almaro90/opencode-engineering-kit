@@ -1,0 +1,4 @@
+{
+  "models": { "orchestrator": "openai/gpt-5.6-sol", "developer": "openai/gpt-5.6-terra", "reviewer": "openai/gpt-5.6-sol" },
+  "roles": ["orchestrator", "developer", "reviewer"]
+}

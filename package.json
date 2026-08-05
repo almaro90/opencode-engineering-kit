@@ -1,0 +1,53 @@
+{
+  "name": "opencode-engineering-kit",
+  "version": "0.1.0",
+  "description": "OpenCode workflow kit for disciplined planning, implementation, and review.",
+  "license": "Apache-2.0",
+  "keywords": ["opencode", "agents", "tdd", "workflow", "cli"],
+  "author": { "name": "Álvaro Maraver", "url": "https://github.com/almaro90" },
+  "repository": { "type": "git", "url": "git+https://github.com/almaro90/opencode-engineering-kit.git" },
+  "bugs": { "url": "https://github.com/almaro90/opencode-engineering-kit/issues" },
+  "homepage": "https://github.com/almaro90/opencode-engineering-kit#readme",
+  "type": "module",
+  "engines": {
+    "node": ">=20 <23"
+  },
+  "files": [
+    "dist/**",
+    "!dist/test/**",
+    "docs/**",
+    "README.md",
+    "LICENSE",
+    "SECURITY.md",
+    "CONTRIBUTING.md",
+    "CHANGELOG.md"
+  ],
+  "bin": {
+    "oek": "dist/index.js",
+    "opencode-engineering-kit": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc && node scripts/copy-assets.mjs",
+    "prepack": "npm run build",
+    "test": "npm run build && node --test --test-concurrency=1 dist/test/*.test.js",
+    "test:phase4": "npm run build && node --test dist/test/install.test.js dist/test/cli.test.js dist/test/doctor.test.js",
+    "test:ocx": "npm run build && node --test dist/test/ocx-adapter.test.js",
+    "test:public-readiness": "npm run build && node --test dist/test/public-readiness.test.js",
+    "generate:ocx": "node scripts/generate-ocx-registry.mjs",
+    "check:ocx-drift": "node scripts/check-ocx-drift.mjs",
+    "check:public-readiness": "node scripts/check-public-readiness.mjs",
+    "validate:ocx": "node scripts/validate-ocx-adapter.mjs",
+    "test:dogfood": "npm run build && node --test dist/test/dogfood*.test.js",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --max-warnings=0",
+    "smoke": "npm run build && node scripts/smoke.mjs",
+    "check": "npm run typecheck && npm run lint && npm test && npm run smoke"
+  },
+  "publishConfig": { "access": "public", "provenance": true },
+  "devDependencies": {
+    "@types/node": "20.17.30",
+    "eslint": "9.39.5",
+    "typescript": "5.8.3",
+    "typescript-eslint": "8.26.0"
+  }
+}

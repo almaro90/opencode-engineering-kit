@@ -1,0 +1,7 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OpenCode Engineering Kit workflow",
+  "type": "object",
+  "required": ["role", "evidence"],
+  "properties": { "role": { "enum": ["orchestrator", "developer", "reviewer"] }, "evidence": { "type": "array", "items": { "type": "string" } } }
+}

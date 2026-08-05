@@ -1,0 +1,13 @@
+{
+  "name": "disposable-slugify-fixture",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node test.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "20.17.30",
+    "typescript": "5.8.3"
+  }
+}
